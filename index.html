@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARP &amp; DNS Spoofing — Step-by-Step Visual Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="header">
+      <div class="brand">
+        <h1>Learn ARP &amp; DNS (Plus Spoofing)</h1>
+        <p>One big step at a time — click <strong>Next Step →</strong> or press the <strong>→</strong> arrow key.</p>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-mode="arp" role="tab" aria-selected="true">
+          1. How ARP Works
+        </button>
+        <button class="tab-btn" data-mode="spoof" role="tab" aria-selected="false">
+          2. ARP Spoofing
+        </button>
+        <button class="tab-btn" data-mode="dns" role="tab" aria-selected="false">
+          3. How DNS Works
+        </button>
+        <button class="tab-btn" data-mode="dns_spoof" role="tab" aria-selected="false">
+          4. DNS Spoofing
+        </button>
+        <button class="tab-btn" data-mode="safe" role="tab" aria-selected="false">
+          5. Stay Safe &amp; Quiz
+        </button>
+      </nav>
+    </header>
+
+    <!-- Dynamic Quick Meaning Strip -->
+    <div class="key-strip" id="keyStrip"></div>
+
+    <!-- Lesson View (Modes 1–4): Full-Width Big Stage -->
+    <section id="lessonView" class="lesson-view">
+      <!-- Step Progress Tabs -->
+      <div class="step-tracker" id="stepTracker"></div>
+
+      <!-- Safety Toggles for ARP Spoofing -->
+      <div class="safety-bar hidden" id="arpSafetyBar">
+        <span class="safety-title">Try Defenses:</span>
+        <label class="toggle-chip">
+          <input type="checkbox" id="toggleGuard" />
+          <span>Switch Protection (Block Fake ARP)</span>
+        </label>
+        <label class="toggle-chip">
+          <input type="checkbox" id="toggleHttps" />
+          <span>HTTPS Lock (Encrypt Data)</span>
+        </label>
+      </div>
+
+      <!-- Safety Toggles for DNS Spoofing -->
+      <div class="safety-bar hidden" id="dnsSafetyBar">
+        <span class="safety-title">Try Defenses:</span>
+        <label class="toggle-chip">
+          <input type="checkbox" id="toggleDnssec" />
+          <span>DNSSEC (Verify Real DNS Answer)</span>
+        </label>
+        <label class="toggle-chip">
+          <input type="checkbox" id="toggleCert" />
+          <span>HTTPS Certificate Check (Spot Fake Site)</span>
+        </label>
+      </div>
+
+      <!-- Big Narration Banner + Controls Above Canvas -->
+      <div class="step-banner">
+        <div class="step-text">
+          <span class="step-pill" id="stepCounter">Step 1 of 6</span>
+          <h2 id="stepTitle">Loading...</h2>
+          <p id="stepDesc"></p>
+        </div>
+
+        <div class="step-actions">
+          <button id="btnReset" class="btn ghost" title="Back to Step 1">Restart</button>
+          <button id="btnPrev" class="btn">← Back</button>
+          <button id="btnPlay" class="btn secondary">▶ Auto Play</button>
+          <button id="btnNext" class="btn primary">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Large Full-Width Animation Stage -->
+      <div class="canvas-box">
+        <svg id="networkSvg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet" aria-label="Network step-by-step animation">
+          <defs>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+
+          <g id="linksLayer"></g>
+          <g id="effectsLayer"></g>
+          <g id="nodesLayer"></g>
+          <g id="packetsLayer"></g>
+        </svg>
+      </div>
+
+      <!-- Bottom Row: Current Message + Device Notebooks / Phonebooks -->
+      <div class="bottom-details">
+        <div class="info-card">
+          <h3>What is happening in this step?</h3>
+          <div id="messageCard" class="message-card"></div>
+        </div>
+
+        <div class="info-card">
+          <h3 id="notebooksTitle">Address Notebooks (ARP Tables)</h3>
+          <div id="notebooksContainer" class="notebooks-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stay Safe & Quiz View (Mode 5) -->
+    <section id="safeView" class="safe-view hidden">
+      <div class="safe-grid">
+        <div class="info-card">
+          <h2>How to Stop ARP &amp; DNS Spoofing</h2>
+          <div class="tip-list">
+            <div class="tip-item">
+              <strong>1. Always Check for HTTPS (Padlock)</strong>
+              <p>For ARP spoofing, HTTPS scrambles your password so spies can't read it. For DNS spoofing, your browser warns you if a fake site has an invalid certificate!</p>
+            </div>
+            <div class="tip-item">
+              <strong>2. Switch Protection (Against ARP Spoofing)</strong>
+              <p>Smart network switches verify ARP replies and block any device pretending to own someone else's IP address.</p>
+            </div>
+            <div class="tip-item">
+              <strong>3. DNSSEC &amp; Encrypted DNS (Against DNS Spoofing)</strong>
+              <p>DNSSEC signs DNS answers so fake answers are rejected. Encrypted DNS (DoH/DoT) keeps hackers on your Wi-Fi from tampering with lookups.</p>
+            </div>
+            <div class="tip-item">
+              <strong>4. Use a VPN on Public Wi-Fi</strong>
+              <p>Public cafés and airports are the easiest places for both ARP and DNS spoofing. A VPN protects all traffic inside an encrypted tunnel.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="quiz-head">
+            <h2>Quick Knowledge Check</h2>
+            <span id="quizScore" class="score-badge">0 / 4</span>
+          </div>
+          <div id="quizBox" class="quiz-box"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
